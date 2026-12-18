@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://wta24mfcxarx"]
+
+[ext_resource type="Texture2D" uid="uid://ce6x5jfnynosn" path="res://Assets/Sprites/Floor_CLM_MainLev_humble_bundle.png" id="1_s0gyx"]
+[ext_resource type="Script" uid="uid://b51m0lk6sjrs5" path="res://Scripts/Player/player_controller.gd" id="2_yjsus"]
+[ext_resource type="Script" uid="uid://cdbwl23b1kmgr" path="res://Scripts/Actions/action_attack.gd" id="3_u872a"]
+[ext_resource type="Script" uid="uid://j28obgi6il20" path="res://Scripts/Actions/action_ability.gd" id="3_w0lsm"]
+[ext_resource type="Script" uid="uid://iele07b60vx" path="res://Scripts/Actions/action_item.gd" id="5_tpkgp"]
+[ext_resource type="Script" uid="uid://dgim1giycicmh" path="res://Scripts/Actions/action_movement.gd" id="6_irfg1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s0gyx"]
+size = Vector3(96, 0, 96)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjsus"]
+albedo_texture = ExtResource("1_s0gyx")
+uv1_scale = Vector3(24, 24, 24)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8g8f5"]
+size = Vector2(96, 96)
+subdivide_width = 96
+subdivide_depth = 96
+
+[sub_resource type="GDScript" id="GDScript_yjsus"]
+script/source = "extends Camera3D
+"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jrci8"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0c56h"]
+
+[node name="Main" type="Node3D" unique_id=77034081]
+
+[node name="Floor_Static" type="StaticBody3D" parent="." unique_id=1648732164]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Static" unique_id=1256738213]
+shape = SubResource("BoxShape3D_s0gyx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor_Static" unique_id=1481748961]
+material_override = SubResource("StandardMaterial3D_yjsus")
+mesh = SubResource("PlaneMesh_8g8f5")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=433890678 node_paths=PackedStringArray("camera")]
+script = ExtResource("2_yjsus")
+camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1819775582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -10)
+script = SubResource("GDScript_yjsus")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody3D" unique_id=1157824370]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=708435766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_jrci8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=540880377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_0c56h")
+
+[node name="Actions" type="Node3D" parent="CharacterBody3D" unique_id=1475847844]
+
+[node name="ActionAbility" type="Node" parent="CharacterBody3D/Actions" unique_id=998415941]
+script = ExtResource("3_w0lsm")
+
+[node name="ActionAttack" type="Node" parent="CharacterBody3D/Actions" unique_id=1931922478]
+script = ExtResource("3_u872a")
+
+[node name="ActionItem" type="Node" parent="CharacterBody3D/Actions" unique_id=512060152]
+script = ExtResource("5_tpkgp")
+
+[node name="ActionMovement" type="Node" parent="CharacterBody3D/Actions" unique_id=121940653]
+script = ExtResource("6_irfg1")
